@@ -1,78 +1,31 @@
-public class Customer {
+public abstract class Customer {
 
-    private String name;
-    private String surname;
-    private String email;
-    private CustomerType customerType;
-    private Account account;
-    private double companyOverdraftDiscount = 1;
+    protected String name;
+    protected String surname;
+    protected String email;
+    protected Account account;
 
-
-    public Customer(String name, String surname, String email, CustomerType customerType, Account account) {
+    public Customer(String name, String surname, String email, Account account) {
         this.name = name;
         this.surname = surname;
         this.email = email;
-        this.customerType = customerType;
         this.account = account;
     }
 
-    // use only to create companies
-    public Customer(String name, String email, Account account, double companyOverdraftDiscount) {
-        this.name = name;
-        this.email = email;
-        this.customerType = CustomerType.COMPANY;
-        this.account = account;
-        this.companyOverdraftDiscount = companyOverdraftDiscount;
-    }
+    public abstract void withdraw(double sum, String currency);
 
-    public void withdraw(double sum, String currency) {
+    protected void validateCurrency(String currency) {
         if (!account.getCurrency().equals(currency)) {
             throw new RuntimeException("Can't extract withdraw " + currency);
         }
-        if (account.isPremium()) {
-            switch (customerType) {
-                case COMPANY:
-                    // we are in overdraft
-                    if (account.getMoney() < 0) {
-                        // 50 percent discount for overdraft for premium account
-                        account.setMoney((account.getMoney() - sum) - sum * account.overdraftFee() * companyOverdraftDiscount / 2);
-                    } else {
-                        account.setMoney(account.getMoney() - sum);
-                    }
-                    break;
-                case PERSON:
+    }
 
-                    // we are in overdraft
-                    if (account.getMoney() < 0) {
-                        account.setMoney((account.getMoney() - sum) - sum * account.overdraftFee());
-                    } else {
-                        account.setMoney(account.getMoney() - sum);
-                    }
-                    break;
-            }
+    protected boolean isOverdraft() {
+        return account.getMoney() < 0;
+    }
 
-        } else {
-
-            switch (customerType) {
-                case COMPANY:
-                    // we are in overdraft
-                    if (account.getMoney() < 0) {
-                        // no discount for overdraft for not premium account
-                        account.setMoney((account.getMoney() - sum) - sum * account.overdraftFee() * companyOverdraftDiscount);
-                    } else {
-                        account.setMoney(account.getMoney() - sum);
-                    }
-                    break;
-                case PERSON:
-                    // we are in overdraft
-                    if (account.getMoney() < 0) {
-                        account.setMoney((account.getMoney() - sum) - sum * account.overdraftFee());
-                    } else {
-                        account.setMoney(account.getMoney() - sum);
-                    }
-                    break;
-            }
-        }
+    protected void withdrawWithoutFee(double sum) {
+        account.setMoney(account.getMoney() - sum);
     }
 
     public String getFullName() {
@@ -93,14 +46,6 @@ public class Customer {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public CustomerType getCustomerType() {
-        return customerType;
-    }
-
-    public void setCustomerType(CustomerType customerType) {
-        this.customerType = customerType;
     }
 
     public String printCustomerDaysOverdrawn() {

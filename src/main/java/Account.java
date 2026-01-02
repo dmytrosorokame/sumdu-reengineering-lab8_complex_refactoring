@@ -1,14 +1,14 @@
 public class Account {
 
     private String iban;
-    private AccountType type;
+    private boolean premium;
     private int daysOverdrawn;
     private Money money;
     private Customer customer;
 
-    public Account(AccountType type, int daysOverdrawn) {
+    public Account(boolean premium, int daysOverdrawn) {
         super();
-        this.type = type;
+        this.premium = premium;
         this.daysOverdrawn = daysOverdrawn;
     }
 
@@ -20,7 +20,7 @@ public class Account {
     }
 
     private double overdraftCharge() {
-        if (type.isPremium()) {
+        if (isPremium()) {
             double result = 10;
             if (getDaysOverdrawn() > 7)
                 result += (getDaysOverdrawn() - 7) * 1.0;
@@ -30,7 +30,7 @@ public class Account {
     }
 
     public double overdraftFee() {
-        if (type.isPremium()) {
+        if (isPremium()) {
             return 0.10;
         } else {
             return 0.20;
@@ -70,8 +70,12 @@ public class Account {
     }
 
 
-    public AccountType getType() {
-        return type;
+    public boolean isPremium() {
+        return premium;
+    }
+
+    public String getTypeLabel() {
+        return premium ? "premium" : "normal";
     }
 
 
@@ -101,7 +105,7 @@ public class Account {
     }
 
     public String getAccountDescriptionFull() {
-        return "Account: IBAN: " + iban + ", Money: " + money.getAmount() + ", Account type: " + type;
+        return "Account: IBAN: " + iban + ", Money: " + money.getAmount() + ", Account type: " + getTypeLabel();
     }
 
 }

@@ -29,7 +29,7 @@ public class Customer {
         if (!account.getCurrency().equals(currency)) {
             throw new RuntimeException("Can't extract withdraw " + currency);
         }
-        if (account.getType().isPremium()) {
+        if (account.isPremium()) {
             switch (customerType) {
                 case COMPANY:
                     // we are in overdraft

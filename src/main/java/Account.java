@@ -85,5 +85,16 @@ public class Account {
         this.currency = currency;
     }
 
-}
+    public String getAccountDescriptionWithDaysOverdrawn() {
+        return "Account: IBAN: " + iban + ", Days Overdrawn: " + daysOverdrawn;
+    }
 
+    public String getAccountDescriptionWithMoney() {
+        return "Account: IBAN: " + iban + ", Money: " + money;
+    }
+
+    public String getAccountDescriptionFull() {
+        return "Account: IBAN: " + iban + ", Money: " + money + ", Account type: " + type;
+    }
+
+}

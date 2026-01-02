@@ -3,8 +3,7 @@ public class Account {
     private String iban;
     private AccountType type;
     private int daysOverdrawn;
-    private double money;
-    private String currency;
+    private Money money;
     private Customer customer;
 
     public Account(AccountType type, int daysOverdrawn) {
@@ -50,12 +49,16 @@ public class Account {
         this.iban = iban;
     }
 
-    public void setMoney(double money) {
-        this.money = money;
+    public void setMoney(double amount) {
+        if (money == null) {
+            money = new Money(amount, "EUR");
+        } else {
+            money.setAmount(amount);
+        }
     }
 
     public double getMoney() {
-        return money;
+        return money.getAmount();
     }
 
     public Customer getCustomer() {
@@ -78,11 +81,15 @@ public class Account {
 
 
     public String getCurrency() {
-        return currency;
+        return money.getCurrency();
     }
 
     public void setCurrency(String currency) {
-        this.currency = currency;
+        if (money == null) {
+            money = new Money(0, currency);
+        } else {
+            money.setCurrency(currency);
+        }
     }
 
     public String getAccountDescriptionWithDaysOverdrawn() {
@@ -90,11 +97,11 @@ public class Account {
     }
 
     public String getAccountDescriptionWithMoney() {
-        return "Account: IBAN: " + iban + ", Money: " + money;
+        return "Account: IBAN: " + iban + ", Money: " + money.getAmount();
     }
 
     public String getAccountDescriptionFull() {
-        return "Account: IBAN: " + iban + ", Money: " + money + ", Account type: " + type;
+        return "Account: IBAN: " + iban + ", Money: " + money.getAmount() + ", Account type: " + type;
     }
 
 }

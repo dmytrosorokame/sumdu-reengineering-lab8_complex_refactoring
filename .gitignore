@@ -1,0 +1,12 @@
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.idea/
+*.iml
+.DS_Store
+out/
+target/
+build/
+
